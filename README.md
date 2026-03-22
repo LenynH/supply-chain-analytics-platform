@@ -36,10 +36,36 @@ The dataset was transformed into a **star schema** to optimize analytical perfor
 
 This structure enables efficient slicing and aggregation across multiple business dimensions.
 
+---
+
+## 💡 Key Skills Demonstrated
+- Data cleaning and transformation (SQL)
+- Star schema data modeling
+- Business intelligence dashboard design (Power BI)
+- Data storytelling and insight generation
+- Analytical thinking and problem-solving
+
+---
+
+## How to Use This Project
+
+1. Download the Power BI file from the `/powerbi` folder  
+2. Open in Power BI Desktop  
+3. Explore the dashboard pages:
+   - Executive Overview  
+   - Product Performance  
+   - Geographic Performance  
+   - Order Behavior  
+
+*Note: Data transformations were performed using SQL prior to visualization.*
+
+---
+
 ##  Dataset
 The dataset used in this project is publicly available on Kaggle:
 
 https://www.kaggle.com/datasets/viridianachow/online-retail-uci-dataset
+
 ---
 
 ## Dashboard Overview
