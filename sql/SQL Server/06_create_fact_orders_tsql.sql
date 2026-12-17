@@ -1,22 +1,48 @@
 -- Initial Table Creation --
-DROP TABLE IF EXISTS FACT_ORDERS;
+USE Supply_Chain;
 
-CREATE TABLE FACT_ORDERS AS
-SELECT
-	ORDER_ID,
-	PRODUCT_ID,
-	CUSTOMER_ID,
-	DATE (INVOICE_DATE) AS ORDER_DATE,
-	QUANTITY,
-	UNIT_PRICE,
-	TOTAL_REVENUE
-FROM
-	STG_ORDERS;
+DROP TABLE IF EXISTS fact_orders;
 
--- Table Validation --
+CREATE TABLE fact_orders (
+	transaction_key				INT IDENTITY(1,1) PRIMARY KEY,
+	order_id					VARCHAR(20), 
+	product_id					VARCHAR(15),
+	customer_key				INT,
+	order_date					DATE,
+	quantity					INT,
+	unit_price					DECIMAL(8, 3),
+	transaction_value			DECIMAL(19, 3),
+	transaction_type			VARCHAR(30),
+	country						VARCHAR(30), 
+	missing_description_flag	BIT
+);
+
+-- Data Insertion
+INSERT INTO fact_orders (
+	order_id, 
+	product_id, 
+	customer_key, 
+	order_date,
+	quantity, 
+	unit_price, 
+	transaction_value, 
+	transaction_type, 
+	country, 
+	missing_description_flag
+)
 SELECT
-	*
-FROM
-	FACT_ORDERS
-LIMIT
-	10;
+	order_id, 
+	product_id, 
+	COALESCE(customer_key, 0), 
+	CAST(invoice_date AS DATE) AS order_date, 
+	quantity, 
+	unit_price,
+	transaction_value,
+	transaction_type,
+	country,
+	missing_description_flag
+FROM 
+	stg_orders s 
+	LEFT JOIN dim_customers c ON c.customer_id = s.customer_id;
+
+
